@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1930">
+<meta name="description" content="北极星圣诞之旅——圣经圣诞节主题儿童知识闯关游戏，五种小游戏、树形积分、结尾大圣诞树礼物。">
+<title>北极星圣诞之旅 · 圣经知识闯关</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,4 62,37 97,37 69,58 79,92 50,72 21,92 31,58 3,37 38,37' fill='%23ffd76a'/%3E%3C/svg%3E">
+<style>
+:root{--gold:#ffe08a;--gold-deep:#a87422;--cream:#fff8ee;--ink:#2b1b12;--red:#e05c5c;--green:#2f9b74;--ice:#bfe9ff;}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+html{font-size:18px;}
+body{min-height:100vh;min-height:100dvh;color:var(--cream);font-family:"PingFang SC","Microsoft YaHei","微软雅黑","Noto Sans CJK SC",sans-serif;
+background:radial-gradient(1000px 480px at 50% -12%,rgba(255,214,120,.18),transparent 62%),radial-gradient(700px 420px at 88% 22%,rgba(150,210,255,.14),transparent 70%),linear-gradient(180deg,#0b1930 0%,#16425b 48%,#2e6660 78%,#1d4a3f 100%);color-scheme:dark;overflow-x:hidden;}
+body.reduce *,body.reduce *::before,body.reduce *::after{animation:none!important;transition:none!important;}
+button{font:inherit;cursor:pointer;}
+p{margin:.4em 0;}
+h1,h2,h3,.brand{font-family:"STXinwei","华文新魏","KaiTi","楷体","Noto Serif CJK SC",serif;font-weight:400;margin:0;}
+::selection{background:#e7b84a;color:var(--ink);}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;}
+[hidden]{display:none!important;}
+.sky,#snow,.confetti-layer{position:fixed;inset:0;pointer-events:none;}
+.sky{z-index:0;}
+#snow{z-index:1;width:100%;height:100%;}
+.confetti-layer{z-index:12;overflow:hidden;}
+#app{position:relative;z-index:2;}
+.tw{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff;animation:twinkle 3.4s ease-in-out infinite;}
+@keyframes twinkle{50%{opacity:.22;}}
+.meteor{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff7cf;box-shadow:0 0 6px #ffd76a;opacity:0;animation:meteor 10s linear infinite;}
+.meteor::after{content:"";position:absolute;right:0;top:50%;width:100px;height:1px;transform:translateY(-50%);background:linear-gradient(90deg,rgba(255,215,106,0),rgba(255,247,207,.95));}
+.meteor.m1{top:9%;left:82%;animation-delay:2s;}
+.meteor.m2{top:26%;left:95%;animation-delay:5.4s;animation-duration:12s;}
+@keyframes meteor{0%{opacity:0;transform:translate3d(0,0,0);}8%{opacity:1;}30%{opacity:1;transform:translate3d(-190px,130px,0);}42%{opacity:0;transform:translate3d(-270px,185px,0);}100%{opacity:0;transform:translate3d(-360px,240px,0);}}
+.small{font-size:13px;line-height:1.55;color:rgba(255,244,220,.8);}
+.panel .small,.card .small,.overlay-card .small,.ending-copy .small{color:#6b4a2c;}
+.scripture{font-family:"KaiTi","楷体","STKaiti","华文楷体","Noto Serif CJK SC",serif;line-height:1.6;}
+.btn{border:0;border-radius:999px;padding:12px 26px;background:linear-gradient(180deg,#ffe7aa,#e6ad3a);color:#3a2508;font-weight:700;letter-spacing:.06em;box-shadow:0 7px 0 var(--gold-deep),0 12px 24px rgba(0,0,0,.25);min-height:48px;}
+.btn:active{transform:translateY(4px);box-shadow:0 3px 0 var(--gold-deep);}
+.btn.ghost{border:1px solid rgba(255,224,160,.5);background:rgba(8,16,32,.42);color:#ffe7a8;box-shadow:none;}
+.btn.ghost:active{transform:translateY(2px);}
+.music{border:1px solid rgba(255,224,160,.42);background:rgba(8,16,32,.45);color:#ffe7a8;border-radius:999px;padding:8px 14px;min-height:44px;}
+
+/* ---------- title ---------- */
+.title-wrap{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px 150px;position:relative;}
+.title-card{width:min(700px,100%);text-align:center;position:relative;z-index:1;}
+.title-card .music{position:absolute;top:0;right:0;}
+.northwrap{width:180px;height:180px;margin:0 auto;display:grid;place-items:center;position:relative;}
+.northwrap .halo{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(255,225,140,.35),transparent 66%);animation:pulse 3s ease-in-out infinite;}
+.northwrap .rays{position:absolute;inset:-22px;background:repeating-conic-gradient(from 0deg,rgba(255,220,140,0) 0 9deg,rgba(255,220,140,.7) 10deg 12deg,rgba(255,220,140,0) 13deg 45deg);-webkit-mask:radial-gradient(circle,transparent 0 25%,#000 40% 60%,transparent 72%);mask:radial-gradient(circle,transparent 0 25%,#000 40% 60%,transparent 72%);animation:spin 36s linear infinite;}
+.northwrap .bigstar{width:120px;height:120px;color:#ffe08a;filter:drop-shadow(0 0 20px rgba(255,215,106,.9));}
+@keyframes spin{to{transform:rotate(360deg);}}
+@keyframes pulse{50%{transform:scale(1.08);opacity:.75;}}
+.eyebrow{letter-spacing:.22em;font-size:13px;color:#e7c98a;margin:6px 0 4px;}
+h1{font-size:clamp(46px,8.6vw,78px);color:#ffe7a8;letter-spacing:.08em;text-shadow:0 8px 28px rgba(0,0,0,.36);}
+.lede{margin:8px 0 0;color:#f3e6c8;}
+.title-card blockquote{margin:16px auto 12px;text-align:left;background:rgba(246,236,212,.96);color:var(--ink);border-radius:18px;padding:14px 18px 10px;}
+.title-card blockquote p{margin:0;font-size:19px;}
+.title-card blockquote footer{margin-top:8px;font-size:13px;letter-spacing:.1em;color:#8a5a22;}
+.title-card .btn{margin-top:6px;}
+.treedecor{position:absolute;left:0;right:0;bottom:0;width:100%;height:150px;z-index:0;overflow:hidden;}
+.bauble{position:absolute;width:9px;height:9px;border-radius:50%;background:#ffd76a;box-shadow:0 0 8px #ffd76a;animation:twinkle 2.7s ease-in-out infinite;}
+.gamedeco{position:absolute;left:0;right:0;bottom:0;height:88px;opacity:.2;pointer-events:none;}
+.gamedeco svg{width:100%;height:100%;display:block;}
+
+/* ---------- HUD ---------- */
+.game{width:min(1080px,100%);margin:0 auto;min-height:100vh;min-height:100dvh;padding:12px 14px 18px;display:flex;flex-direction:column;gap:10px;}
+.topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-height:54px;}
+.brand{font-size:clamp(20px,3vw,28px);color:#ffe7a8;}
+.spacer{flex:1;}
+.tree-meter{display:flex;align-items:center;gap:9px;background:rgba(8,18,34,.5);border:1px solid rgba(255,224,160,.34);border-radius:16px;padding:5px 12px 5px 7px;}
+.tree-meter svg{width:54px;height:64px;display:block;}
+.score-txt{line-height:1.15;}
+.score-txt b{font-size:23px;color:#ffe7a8;display:block;}
+.score-txt small{font-size:11px;color:#e7c98a;}
+.hearts{display:flex;gap:3px;color:#ff8a8a;font-size:17px;}
+.hearts .off{color:rgba(255,255,255,.22);}
+.star-track{position:relative;width:100%;height:26px;margin:0 4px;}
+.star-track .line{position:absolute;left:0;right:0;top:13px;height:2px;background:repeating-linear-gradient(90deg,rgba(255,224,160,.6) 0 5px,transparent 5px 11px);}
+.star-track .dot{position:absolute;top:9px;width:10px;height:10px;border-radius:50%;background:#5b7d8c;transform:translateX(-50%);}
+.star-track .dot.done{background:#ffe7a8;box-shadow:0 0 8px #ffe7a8;}
+.star-track .mover{position:absolute;top:-8px;width:36px;height:36px;color:#ffd76a;transform:translateX(-50%);filter:drop-shadow(0 0 10px #ffd76a);transition:left .5s ease;animation:pulse 2.4s ease-in-out infinite;}
+.star-track .mover svg{width:100%;height:100%;display:block;}
+.track-label{font-size:12px;letter-spacing:.12em;color:#ffe7a8;text-align:center;margin-top:2px;}
+
+.stage{position:relative;flex:1;min-height:430px;border-radius:22px;overflow:hidden;border:3px solid rgba(240,210,150,.38);box-shadow:0 18px 40px rgba(0,0,0,.28);background:rgba(9,20,38,.62);}
+.stage.s1{background:radial-gradient(circle at 74% 18%,rgba(255,224,150,.28),transparent 32%),linear-gradient(180deg,#1b3b5e,#4b6a72);}
+.stage.s2{background:radial-gradient(circle at 20% 16%,rgba(255,214,140,.26),transparent 26%),linear-gradient(180deg,#24395f,#7b5d55);}
+.stage.s3{background:linear-gradient(180deg,#17364f,#35706b 48%,#4c8058 49%,#2e6044);}
+.stage.s4{background:radial-gradient(circle at 50% -12%,rgba(255,220,150,.22),transparent 52%),linear-gradient(180deg,#152c4b,#24506a);}
+.stage.s5{background:radial-gradient(circle at 66% 14%,rgba(255,224,150,.4),transparent 22%),linear-gradient(180deg,#1b2547,#4b3d63 60%,#6d5a4d);}
+.stage.s6{background:radial-gradient(circle at 50% -10%,rgba(255,224,150,.34),transparent 50%),linear-gradient(180deg,#173049,#2f6d68 60%,#b58d52);}
+.card{margin:14px auto;width:min(900px,calc(100% - 28px));background:rgba(246,236,212,.96);color:var(--ink);border-radius:18px;padding:16px 18px;}
+.card h2{font-size:clamp(26px,3.6vw,36px);color:#6b3a22;text-align:center;}
+.card .center{text-align:center;}
+.card .btn{display:block;margin:14px auto 4px;}
+.reading{min-height:calc(100% - 28px);display:flex;flex-direction:column;justify-content:center;}
+
+/* ---------- mini games ---------- */
+.gametitle{text-align:center;padding:10px 12px 0;}
+.gametitle h2{font-size:clamp(24px,3.4vw,34px);color:#ffe7a8;text-shadow:0 2px 8px rgba(0,0,0,.4);}
+.gametitle p{margin:2px 0 0;color:#f0d29a;font-size:14px;}
+.body{padding:10px 16px 18px;overflow:auto;max-height:calc(100% - 74px);}
+.panel{background:rgba(246,236,212,.96);color:var(--ink);border-radius:16px;padding:13px 15px;}
+.verse-line{font-size:15px;color:#6b4a2c;}
+.verse-ref{font-size:12px;color:#946423;margin-top:3px;}
+
+/* spot the difference */
+.diffwrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px;}
+.diffbox{position:relative;aspect-ratio:400/260;border-radius:12px;overflow:hidden;border:2px solid rgba(255,224,160,.5);background:#2b4a6b;}
+.diffbox svg{width:100%;height:100%;display:block;}
+.hot{position:absolute;width:15%;height:17%;border-radius:50%;cursor:pointer;border:2px dashed transparent;transform:translate(-50%,-50%);}
+.hot:hover{border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.1);}
+.hot.found{border:3px solid #2f9b74;background:rgba(47,155,116,.2);cursor:default;}
+.hot.found::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#185b3f;font-weight:900;font-size:22px;}
+.diff-label{text-align:center;font-size:12px;color:#ffe7a8;margin-bottom:4px;letter-spacing:.1em;}
+
+/* matching */
+.matchgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px;}
+.matchcol{display:flex;flex-direction:column;gap:8px;}
+.matchbtn{border:2px solid #e0c68b;background:#fffaf0;color:#5b3a20;border-radius:12px;padding:10px 12px;text-align:left;min-height:56px;font-size:14px;font-weight:600;line-height:1.35;}
+.matchbtn:hover{border-color:#c99334;transform:translateY(-1px);}
+.matchbtn.sel{background:#ffe7a8;border-color:#a87422;box-shadow:0 0 0 3px rgba(230,173,58,.35);}
+.matchbtn.done{background:#dff5e9;border-color:#2f9b74;color:#1f6b46;opacity:.9;}
+.matchbtn.bad{background:#ffe3e3;border-color:#e05c5c;}
+.match-note{margin-top:10px;min-height:48px;background:#fff6dc;border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.5;color:#6b4a2c;}
+
+/* order */
+.orderlist{display:flex;flex-direction:column;gap:8px;margin-top:10px;}
+.ordercard{border:2px solid #e0c68b;background:#fffaf0;color:#5b3a20;border-radius:12px;padding:10px 12px;text-align:left;min-height:52px;font-size:15px;position:relative;}
+.ordercard:hover{border-color:#c99334;}
+.ordercard.locked{background:#dff5e9;border-color:#2f9b74;color:#1f6b46;cursor:default;}
+.ordercard.locked b{position:absolute;left:-8px;top:-8px;width:24px;height:24px;border-radius:50%;background:#2f9b74;color:#fff;display:grid;place-items:center;font-size:13px;}
+.ordercard.hint{box-shadow:0 0 0 3px rgba(255,215,106,.6);}
+.ordercard.shake{animation:shake .3s linear;}
+@keyframes shake{20%{transform:translateX(-6px);}40%{transform:translateX(6px);}60%{transform:translateX(-4px);}80%{transform:translateX(4px);}}
+
+/* quiz */
+.versebox{display:grid;grid-template-columns:auto 1fr;gap:9px;background:#fffdf5;border:1px solid #e3cda2;border-radius:12px;padding:9px 11px;font-size:15px;}
+.versebox .tag{font-size:12px;color:#8a5a22;letter-spacing:.1em;padding-top:4px;}
+.qtext{font-size:clamp(17px,2.4vw,22px);font-weight:700;line-height:1.5;margin:10px 0 6px;}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;}
+.choice{border:2px solid #e0c68b;background:#fffaf0;color:#5b3a20;border-radius:12px;padding:10px 11px;min-height:58px;display:flex;align-items:center;gap:9px;text-align:left;font-size:15px;font-weight:600;line-height:1.35;}
+.choice:hover{border-color:#c99334;transform:translateY(-1px);}
+.choice .key{flex:0 0 28px;height:28px;border-radius:50%;background:#ffe7a8;display:grid;place-items:center;font-weight:800;color:#6a4212;}
+.choice.correct{border-color:#2f9b74;background:#dff5e9;}
+.choice.wrong{border-color:#e05c5c;background:#ffe3e3;}
+.choice.dim{opacity:.5;}
+.explain{text-align:left;background:#fffdf5;border:1px solid #e3cda2;border-radius:12px;padding:9px 11px;margin-top:9px;}
+.explain-row{font-size:13px;line-height:1.5;margin:3px 0;color:#5b432e;}
+.explain-row b{display:inline-block;min-width:19px;color:#8a5a22;}
+.explain-row.hit{background:#e7f6ea;border-radius:7px;padding:2px 5px;color:#1f6b46;font-weight:700;}
+
+/* trail */
+.trail{position:relative;min-height:270px;margin-top:10px;border-radius:14px;background:radial-gradient(circle at 60% 12%,rgba(255,224,150,.3),transparent 22%),linear-gradient(180deg,#20365c,#6b5a5a);overflow:hidden;}
+.trail svg{position:absolute;inset:0;width:100%;height:100%;}
+.starnode{position:absolute;width:19%;transform:translate(-50%,-50%);border:0;background:transparent;color:#ffd76a;display:grid;place-items:center;gap:2px;}
+.starnode svg{position:static;width:46px;height:46px;filter:drop-shadow(0 0 9px #ffd76a);}
+.starnode span{font-size:12px;color:#fff3d0;text-shadow:0 2px 5px #000;}
+.starnode.done svg{color:#2f9b74;}
+.starnode:hover svg{transform:scale(1.12);}
+.starnode.locked{opacity:.55;}
+
+/* overlays */
+.overlay{position:absolute;inset:0;background:rgba(6,12,24,.72);display:grid;place-items:center;z-index:8;padding:16px;backdrop-filter:blur(3px);}
+.overlay-card{width:min(540px,100%);max-height:94%;overflow:auto;background:linear-gradient(180deg,#f8efd8,#ead9b4);color:var(--ink);border-radius:18px;padding:18px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4);}
+.overlay-card h2{font-size:clamp(25px,3.6vw,34px);color:#6b3a22;}
+.overlay-card .btn{display:block;margin:12px auto 4px;}
+.toast{position:fixed;left:50%;top:74px;transform:translateX(-50%);background:rgba(10,20,38,.9);border:1px solid rgba(255,224,160,.5);color:#ffe7a8;border-radius:999px;padding:8px 18px;font-size:14px;z-index:20;animation:toastin .25s ease;}
+@keyframes toastin{from{opacity:0;transform:translate(-50%,-10px);}}
+.floater{position:fixed;transform:translate(-50%,-50%);font-weight:800;font-size:22px;z-index:20;pointer-events:none;text-shadow:0 2px 8px rgba(0,0,0,.6);animation:floatup .85s ease forwards;}
+@keyframes floatup{to{transform:translate(-50%,-190%);opacity:0;}}
+.bit{position:absolute;width:12px;height:12px;pointer-events:none;animation:bitfall linear forwards;}
+@keyframes bitfall{to{transform:translateY(110vh) rotate(720deg);opacity:0;}}
+
+/* ending */
+.ending-wrap{position:relative;min-height:100vh;min-height:100dvh;padding:16px 14px 26px;text-align:center;}
+.ending-wrap h1{font-size:clamp(32px,5vw,52px);color:#ffe7a8;}
+.big-tree{width:min(620px,96%);margin:0 auto;display:block;filter:drop-shadow(0 14px 22px rgba(0,0,0,.35));}
+.gift-row{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:6px auto 0;width:min(720px,100%);}
+.giftbox{border:2px solid #ffd76a;background:linear-gradient(180deg,#e05c5c,#b83a3a);color:#fff;border-radius:10px;width:74px;height:64px;position:relative;font-size:26px;line-height:1;box-shadow:0 6px 0 #8a2b2b,0 10px 18px rgba(0,0,0,.28);}
+.giftbox::before{content:"";position:absolute;left:0;right:0;top:16px;height:8px;background:#ffe08a;}
+.giftbox::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:8px;transform:translateX(-50%);background:#ffe08a;}
+.giftbox span{position:relative;z-index:1;}
+.giftbox:hover{transform:translateY(-3px);}
+.giftbox.opened{background:linear-gradient(180deg,#2f9b74,#1f6b46);box-shadow:0 6px 0 #155038;}
+.giftbox.opened::before,.giftbox.opened::after{background:#dff5e9;}
+.ending-copy{max-width:720px;margin:10px auto 0;background:rgba(246,236,212,.96);color:var(--ink);border-radius:16px;padding:14px 18px;}
+.ending-copy h2{font-size:clamp(26px,4vw,38px);color:#6b3a22;}
+.keyverse{font-size:18px;color:#7a2e24;}
+
+@media(max-width:720px){
+ html{font-size:16px;}
+ .title-card .music{position:fixed;top:12px;right:12px;z-index:6;}
+ .game{padding:8px 10px 14px;gap:7px;}
+ .brand{font-size:18px;}
+ .body{padding:8px 11px 14px;}
+ .diffwrap{grid-template-columns:1fr;}
+ .choices{grid-template-columns:1fr;}
+ .matchgrid{gap:7px;}
+ .matchbtn{font-size:13px;padding:8px;}
+ .stage{min-height:390px;}
+ .tree-meter svg{width:44px;height:52px;}
+ .big-tree{width:100%;}
+}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true">
+  <div id="twinkles"></div>
+  <i class="tw" style="left:11%;top:15%"></i><i class="tw" style="left:29%;top:8%"></i>
+  <i class="tw" style="left:61%;top:11%"></i><i class="tw" style="left:81%;top:23%"></i>
+  <i class="meteor m1"></i><i class="meteor m2"></i>
+</div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div id="confetti" class="confetti-layer" aria-hidden="true"></div>
+<div id="app"></div>
+<script>
+"use strict";
+
+/* ===== 经文：全部对照圣经和合本（CUVS）核对 ===== */
+const V={
+  l1_28:"蒙大恩的女子，我问你安，主和你同在了！",
+  l2_7:"就生了头胎的儿子，用布包起来，放在马槽里，因为客店里没有地方。",
+  l2_8:"在伯利恒之野地里有牧羊的人，夜间按着更次看守羊群。",
+  l2_9:"有主的使者站在他们旁边，主的荣光四面照着他们；牧羊的人就甚惧怕。",
+  l2_10:"不要惧怕！我报给你们大喜的信息，是关乎万民的；",
+  l2_11:"因今天在大卫的城里，为你们生了救主，就是主基督。",
+  l2_12:"你们要看见一个婴孩，包着布，卧在马槽里，那就是记号了。",
+  l2_14:"在至高之处荣耀归与神！在地上平安归与他所喜悦的人（有古卷作：喜悦归与人）！",
+  l2_15:"牧羊的人彼此说：我们往伯利恒去，看看所成的事，就是主所指示我们的。",
+  l2_40:"孩子渐渐长大，强健起来，充满智慧，又有神的恩在他身上。",
+  l2_52:"耶稣的智慧和身量，并神和人喜爱他的心，都一齐增长。",
+  m1_20:"大卫的子孙约瑟，不要怕！只管娶过你的妻子马利亚来，因他所怀的孕是从圣灵来的。",
+  m1_21:"她将要生一个儿子，你要给他起名叫耶稣，因他要将自己的百姓从罪恶里救出来。",
+  m1_23:"说：必有童女怀孕生子；人要称他的名为以马内利。（以马内利翻出来就是神与我们同在。）",
+  m2_2:"那生下来作犹太人之王的在哪里？我们在东方看见他的星，特来拜他。",
+  m2_9:"他们听见王的话就去了。在东方所看见的那星忽然在他们前头行，直行到小孩子的地方，就在上头停住了。",
+  m2_10:"他们看见那星，就大大的欢喜；",
+  m2_11:"他们进了屋子，看见小孩子和他母亲马利亚，就俯伏拜那小孩子，揭开宝盒，拿黄金、乳香、没药为礼物献给他。",
+  m2_12:"博士因为在梦中被主指示不要回去见希律，就从别的路回本地去了。",
+  m2_13:"他们去后，有主的使者向约瑟梦中显现，说：起来！带着小孩子同他母亲逃往埃及，住在那里，等我吩咐你；因为希律必寻找小孩子，要除灭他。",
+  m2_20:"起来！带着小孩子和他母亲往以色列地去，因为要害小孩子性命的人已经死了。",
+  m2_23:"到了一座城，名叫拿撒勒，就住在那里。",
+  mic5_2:"伯利恒、以法他啊，你在犹大诸城中为小，将来必有一位从你那里出来，在以色列中为我作掌权的；他的根源从亘古，从太初就有。",
+  j1_14:"道成了肉身，住在我们中间，充充满满的有恩典有真理。我们也见过他的荣光，正是父独生子的荣光。"
+};
+
+const SEGMENTS=[
+  {key:"diff",title:"第一站 · 天使问安",sub:"找不同：找出两幅图里 3 处不一样",reward:8,penalty:4,cls:"s1"},
+  {key:"match",title:"第二站 · 谁做了什么",sub:"经文配对：把人物和经文连起来",reward:8,penalty:4,cls:"s2"},
+  {key:"order",title:"第三站 · 牧羊人的好消息",sub:"排顺序：按经文把事件排好队",reward:8,penalty:4,cls:"s3"},
+  {key:"quiz",title:"第四站 · 圣诞知识问答",sub:"选择题：读经文，选出正确答案",reward:10,penalty:5,cls:"s4"},
+  {key:"trail",title:"第五站 · 跟着星走",sub:"寻星路：按经文顺序点亮四颗星",reward:8,penalty:4,cls:"s5"}
+];
+
+/* 找不同：左图有星、四格窗、蓝披风；右图无星、两格窗、红披风 */
+function diffSVG(left){
+  const star=left?'<polygon points="330,24 337,43 357,43 341,55 347,74 330,62 313,74 319,55 303,43 323,43" fill="#ffd76a"/><circle cx="330" cy="48" r="26" fill="#ffe08a" opacity=".18"/>':'';
+  const windows=left
+    ?'<rect x="40" y="36" width="86" height="64" fill="#bfe9ff"/><line x1="83" y1="36" x2="83" y2="100" stroke="#7a5238" stroke-width="4"/><line x1="40" y1="68" x2="126" y2="68" stroke="#7a5238" stroke-width="4"/>'
+    :'<rect x="40" y="36" width="86" height="64" fill="#bfe9ff"/><line x1="83" y1="36" x2="83" y2="100" stroke="#7a5238" stroke-width="4"/>';
+  const cloak=left?'#6fa8dc':'#e06666';
+  return '<svg viewBox="0 0 400 260" aria-label="天使向马利亚问安的图画">'+
+    '<rect width="400" height="260" fill="#2b4a6b"/>'+star+
+    '<rect x="0" y="206" width="400" height="54" fill="#7a5238"/>'+
+    '<rect x="32" y="28" width="102" height="80" rx="4" fill="#7a5238"/>'+windows+
+    '<path d="M196 206 Q176 146 206 130 Q236 146 220 206 Z" fill="'+cloak+'"/>'+
+    '<circle cx="208" cy="120" r="19" fill="#eec49b"/>'+
+    '<path d="M188 116 Q208 94 228 116 L224 104 Q208 90 192 104 Z" fill="#5b4030"/>'+
+    '<path d="M140 96 Q160 60 182 96 Q168 84 160 84 Q150 84 140 96 M236 96 Q256 60 278 96 Q266 84 256 84 Q246 84 236 96" fill="#eaf6ff"/>'+
+    '<ellipse cx="210" cy="92" rx="31" ry="52" fill="#fff4dc"/>'+
+    '<path d="M186 66 Q210 38 234 66 L230 54 Q210 34 190 54 Z" fill="#d8ecff"/>'+
+    '<circle cx="210" cy="80" r="12" fill="#f3c99f"/>'+
+    '<text x="200" y="246" text-anchor="middle" font-size="14" fill="#ffe7a8" font-family="serif">天使说：蒙大恩的女子，我问你安！</text>'+
+  '</svg>';
+}
+
+const MATCH_DATA=[
+  {id:"mary",left:"马利亚",right:"听见天使问安",ref:"路加福音 1:28",verse:V.l1_28},
+  {id:"joseph",left:"约瑟",right:"梦中被告知逃往埃及",ref:"马太福音 2:13",verse:V.m2_13},
+  {id:"shepherd",left:"牧羊人",right:"夜间看守羊群",ref:"路加福音 2:8",verse:V.l2_8},
+  {id:"magi",left:"东方博士",right:"看见那星就大大欢喜",ref:"马太福音 2:10",verse:V.m2_10}
+];
+const ORDER_DATA=[
+  {text:"牧羊人在野地看守羊群",ref:"路加福音 2:8",verse:V.l2_8},
+  {text:"主的使者站在旁边，荣光照着他们",ref:"路加福音 2:9",verse:V.l2_9},
+  {text:"天使说：我报给你们大喜的信息",ref:"路加福音 2:10",verse:V.l2_10},
+  {text:"牧羊人往伯利恒去看那婴孩",ref:"路加福音 2:15",verse:V.l2_15}
+];
+const QUIZ_DATA=[
+  {ref:"马太福音 2:11",verse:V.m2_11,q:"博士们献上哪三样礼物？",choices:["面包、水、盐","鸽子、羊羔、牛","衣服、鞋子、帽子","黄金、乳香、没药"],answer:3,
+   notes:["经文没有这三样；博士打开宝盒献上的是黄金、乳香、没药。","这些是利未记献祭用的动物，不是博士的礼物。","经文没有提到衣服、鞋子、帽子。","正确。马太福音 2:11 说他们献上黄金、乳香、没药。"]},
+  {ref:"马太福音 1:21",verse:V.m1_21,q:"天使说，耶稣要来做什么？",choices:["建造一座高塔","将自己的百姓从罪恶里救出来","作埃及的王","教人种田"],answer:1,
+   notes:["建造高塔是创世记 11 章巴别塔的事。","正确。经文说他「要将自己的百姓从罪恶里救出来」。","经文没有说耶稣作埃及的王。","这是比喻，不是这段经文的记载。"]},
+  {ref:"路加福音 2:12",verse:V.l2_12,q:"天使给牧羊人的记号是什么？",choices:["一颗特别亮的星","一只白羊","婴孩包着布，卧在马槽里","一座新房子的门"],answer:2,
+   notes:["星是给东方博士看的（马太福音 2:2），不是给牧羊人的记号。","经文没有提到白羊。","正确。路加福音 2:12 说记号就是包着布、卧在马槽里的婴孩。","经文没有提到新房子。"]},
+  {ref:"马太福音 2:13",verse:V.m2_13,q:"天使吩咐约瑟一家逃往哪里？",choices:["埃及","耶路撒冷","巴比伦","加利利"],answer:0,
+   notes:["正确。天使说：「带着小孩子同他母亲逃往埃及。」","耶路撒冷是希律所在的城，不是避难处。","经文没有提到巴比伦。","加利利的拿撒勒是他们后来定居的地方，不是此时逃难的目的地。"]}
+];
+const TRAIL_DATA=[
+  {label:"伯利恒",x:18,y:74,ref:"路加福音 2:7",verse:V.l2_7},
+  {label:"埃及",x:42,y:36,ref:"马太福音 2:13",verse:V.m2_13},
+  {label:"以色列地",x:68,y:68,ref:"马太福音 2:20",verse:V.m2_20},
+  {label:"拿撒勒",x:88,y:28,ref:"马太福音 2:23",verse:V.m2_23}
+];
+const GIFTS=[
+  {icon:"📣",name:"大喜的信息",ref:"路加福音 2:10",text:V.l2_10},
+  {icon:"🕊️",name:"平安",ref:"路加福音 2:14",text:V.l2_14},
+  {icon:"👶",name:"救主",ref:"路加福音 2:11",text:V.l2_11},
+  {icon:"✨",name:"神与我们同在",ref:"马太福音 1:23",text:V.m1_23},
+  {icon:"⭐",name:"星星的指引",ref:"马太福音 2:9-10",text:V.m2_9+" "+V.m2_10},
+  {icon:"🎁",name:"黄金、乳香、没药",ref:"马太福音 2:11",text:V.m2_11},
+  {icon:"💛",name:"恩典与真理",ref:"约翰福音 1:14",text:V.j1_14},
+  {icon:"📖",name:"智慧与身量",ref:"路加福音 2:52",text:V.l2_52}
+];
+
+const state={scene:"title",segment:0,score:0,segStart:0,hearts:5,totalWrong:0,badges:[],
+  found:[],sel:null,matched:[],ordered:[],hint:false,quizIdx:0,trailIdx:0,opened:[],best:0};
+const app=document.getElementById("app");
+const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(reduceMotion) document.body.classList.add("reduce");
+const timers=[];
+function later(fn,ms){const id=setTimeout(fn,ms);timers.push(id);return id;}
+function halt(){timers.splice(0).forEach(clearTimeout);}
+function on(id,ev,fn){const n=document.getElementById(id);if(n)n.addEventListener(ev,fn);}
+function seg(){return SEGMENTS[state.segment];}
+function shuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+function readBest(){try{return Number(localStorage.getItem("northstar-best")||0);}catch(e){return 0;}}
+function writeBest(n){try{localStorage.setItem("northstar-best",String(n));}catch(e){}}
+
+/* ===== 音效 ===== */
+const audio={ctx:null,on:false,unlocked:false,timer:null};
+const MELODY=[[60,1],[64,1],[67,2],[64,1],[67,1],[72,2],[69,2],[67,1],[64,1],[62,2],[60,2],[0,2],[65,1],[69,1],[72,2],[69,1],[72,1],[76,2],[74,2],[72,1],[69,1],[67,2],[65,2],[0,2]];
+function unlock(){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;if(!audio.ctx)audio.ctx=new A();audio.unlocked=true;audio.ctx.resume();}
+function tone(f,d,type,g){if(!audio.ctx||!audio.unlocked||!f)return;const t=audio.ctx.currentTime,o=audio.ctx.createOscillator(),a=audio.ctx.createGain();o.type=type;o.frequency.value=f;a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(g,t+.03);a.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(a);a.connect(audio.ctx.destination);o.start(t);o.stop(t+d+.02);}
+function freq(m){return 440*Math.pow(2,(m-69)/12);}
+function chime(){tone(780,.26,"sine",.06);later(()=>tone(1040,.3,"sine",.05),90);}
+function sad(){tone(220,.24,"triangle",.05);later(()=>tone(185,.3,"triangle",.045),120);}
+function stopMelody(){if(audio.timer){clearTimeout(audio.timer);audio.timer=null;}}
+function melody(i){if(!audio.on)return;const p=MELODY[i%MELODY.length];if(p[0])tone(freq(p[0]),Math.min(1.2,p[1]*.42),"triangle",.04);audio.timer=setTimeout(()=>melody(i+1),p[1]*430);}
+function toggleMusic(){unlock();audio.on=!audio.on;stopMelody();if(audio.on)melody(0);syncMusic();}
+function syncMusic(){const b=document.getElementById("musicBtn");if(b)b.textContent=audio.on?"🎵 音乐开":"🎵 音乐关";}
+
+/* ===== 图形与特效 ===== */
+function starSVG(){return '<svg viewBox="0 0 100 100" width="100" height="100" aria-hidden="true"><polygon points="50,4 62,37 97,37 69,58 79,92 50,72 21,92 31,58 3,37 38,37" fill="currentColor"/></svg>';}
+function heartSVG(){return '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="currentColor"/></svg>';}
+function treeStage(s){return s>=220?4:s>=160?3:s>=100?2:s>=50?1:0;}
+function treeSVG(s,big){
+  const st=treeStage(s);
+  const tier1='<polygon points="60,18 30,68 90,68" fill="#2f9b74"/>';
+  const tier2=st>=1?'<polygon points="60,40 22,94 98,94" fill="#278761"/>':'';
+  const tier3=st>=2?'<polygon points="60,64 14,120 106,120" fill="#1f6b4e"/>':'';
+  const lights=st>=2?'<circle cx="44" cy="82" r="4" fill="#ffd76a"/><circle cx="76" cy="86" r="4" fill="#ff8a8a"/><circle cx="60" cy="104" r="4" fill="#bfe9ff"/>':'';
+  const baubles=st>=3?'<circle cx="36" cy="110" r="5" fill="#ff8a8a"/><circle cx="84" cy="108" r="5" fill="#8fc8ff"/><circle cx="58" cy="76" r="4" fill="#ffe08a"/>':'';
+  const topstar=st>=3?'<g color="#ffd76a">'+starSVG()+'</g>':'';
+  const gifts=st>=4?'<rect x="24" y="128" width="18" height="16" fill="#e05c5c" rx="2"/><rect x="48" y="130" width="16" height="14" fill="#8fc8ff" rx="2"/><rect x="72" y="128" width="18" height="16" fill="#ffe08a" rx="2"/>':'';
+  return '<svg viewBox="0 0 120 150" aria-label="积分圣诞树，当前 '+s+' 分">'+
+    (big?'<ellipse cx="60" cy="140" rx="52" ry="8" fill="#fff" opacity=".35"/>':'')+
+    '<rect x="54" y="118" width="12" height="24" fill="#7a5238"/>'+tier1+tier2+tier3+lights+baubles+
+    (st>=1?'<g transform="translate(48,0) scale(.2)">'+topstar+'</g>':"")+gifts+'</svg>';
+}
+function burst(x,y,n){
+  if(reduceMotion)return;
+  const L=document.getElementById("confetti"),colors=["#ffe08a","#fff8ee","#e05c5c","#54c99b","#8fc8ff","#ffb3d1"];
+  for(let i=0;i<(n||14);i+=1){
+    const d=document.createElement("i");d.className="bit";
+    d.style.left=x+"px";d.style.top=y+"px";d.style.background=colors[i%colors.length];
+    d.style.width=(6+Math.random()*8)+"px";d.style.height=(6+Math.random()*8)+"px";
+    d.style.borderRadius=Math.random()>.5?"50%":"2px";d.style.animationDuration=(.9+Math.random()*.9)+"s";
+    L.appendChild(d);later(()=>d.remove(),2200);
+  }
+}
+function floater(txt,x,y,color){
+  const f=document.createElement("div");f.className="floater";f.textContent=txt;
+  f.style.left=x+"px";f.style.top=y+"px";if(color)f.style.color=color;
+  document.body.appendChild(f);later(()=>f.remove(),860);
+}
+function toast(msg){
+  document.querySelectorAll(".toast").forEach(n=>n.remove());
+  const t=document.createElement("div");t.className="toast";t.textContent=msg;
+  document.body.appendChild(t);later(()=>t.remove(),1500);
+}
+function updateHUD(){
+  const tm=document.getElementById("treeMeter");if(tm)tm.innerHTML=treeSVG(state.score)+'<div class="score-txt"><b>'+state.score+' 分</b><small>积分圣诞树 · '+(treeStage(state.score)+1)+'/5 层</small></div>';
+  const h=document.getElementById("hearts");
+  if(h){let s="";for(let i=0;i<5;i+=1)s+='<span class="'+(i<state.hearts?"":"off")+'">'+heartSVG()+"</span>";h.innerHTML=s;}
+  const mv=document.getElementById("starMover");if(mv)mv.style.left=(8+(state.segment/4)*84)+"%";
+  const lb=document.getElementById("trackLabel");if(lb)lb.textContent="跟着北极星走 · 第 "+(state.segment+1)+" / 5 站";
+}
+
+/* ===== 奖惩 ===== */
+function reward(points,ev){
+  state.score+=points;
+  const x=ev&&ev.clientX?ev.clientX:window.innerWidth/2,y=ev&&ev.clientY?ev.clientY:window.innerHeight/2;
+  floater("+"+points+" 分",x,y,"#ffe7a8");burst(x,y,12);chime();updateHUD();
+}
+function penalize(ev,msg){
+  const p=seg().penalty;
+  state.score=Math.max(0,state.score-p);state.hearts-=1;state.totalWrong+=1;
+  const x=ev&&ev.clientX?ev.clientX:window.innerWidth/2,y=ev&&ev.clientY?ev.clientY:window.innerHeight/2;
+  floater("-"+p+" 分",x,y,"#ff9a9a");sad();updateHUD();
+  const st=document.getElementById("stage");if(st){st.classList.remove("shake");void st.offsetWidth;st.classList.add("shake");}
+  toast(msg||("答错了，扣 "+p+" 分，少一颗爱心"));
+  if(state.hearts<=0) later(showRetry,420);
+}
+function showRetry(){
+  if(state.scene!=="game")return;
+  const st=document.getElementById("stage");if(!st)return;
+  const ov=document.createElement("div");ov.className="overlay";
+  ov.innerHTML='<div class="overlay-card"><p style="font-size:38px">☃️</p><h2>小雪人需要暖一暖</h2>'+
+    '<p>别灰心，我们再来一次这一站！</p><p class="small">本环节积分会回到刚开始的时候。</p>'+
+    '<button type="button" class="btn" id="retryBtn">重试本环节</button></div>';
+  st.appendChild(ov);
+  on("retryBtn","click",retrySegment);
+}
+function retrySegment(){
+  state.score=state.segStart;state.hearts=5;
+  state.found=[];state.sel=null;state.matched=[];state.ordered=[];state.hint=false;
+  state.quizIdx=0;state.trailIdx=0;
+  renderGame();
+}
+function completeSegment(){
+  state.score+=12;state.badges.push(seg().title.split(" · ")[1]||seg().title);
+  updateHUD();
+  const isLast=state.segment===SEGMENTS.length-1;
+  const st=document.getElementById("stage");if(!st)return;
+  const ov=document.createElement("div");ov.className="overlay";
+  ov.innerHTML='<div class="overlay-card"><p style="font-size:38px">⭐</p><h2>北极星又亮了一点！</h2>'+
+    '<p>完成「'+seg().title+'」，奖励 +12 分</p>'+
+    '<p class="scripture" style="font-size:16px">'+V.m2_10+'</p><p class="small">马太福音 2:10</p>'+
+    '<button type="button" class="btn" id="nextBtn">'+(isLast?"去大圣诞树":"跟着北极星走")+" →</button></div>";
+  st.appendChild(ov);
+  on("nextBtn","click",()=>{
+    if(isLast){ state.best=Math.max(readBest(),state.score);writeBest(state.best);renderEnding(); }
+    else { state.segment+=1;state.segStart=state.score;renderGame(); }
+  });
+}
+
+/* ===== 页面渲染 ===== */
+function titleHTML(){
+  const best=readBest();
+  return '<div class="title-wrap"><div class="title-card">'+
+    '<button type="button" class="music" id="musicBtn">🎵 音乐关</button>'+
+    '<div class="northwrap"><div class="halo"></div><div class="rays"></div><div class="bigstar">'+starSVG()+'</div></div>'+
+    '<p class="eyebrow">圣经圣诞主题 · 儿童知识闯关</p>'+
+    '<h1>北极星圣诞之旅</h1>'+
+    '<p class="lede">跟着北极星走过圣诞故事，五种小游戏，终点有一棵挂满礼物的大圣诞树！</p>'+
+    '<blockquote class="scripture"><p>「'+V.m2_10+'」</p><footer>马太福音 2:10</footer></blockquote>'+
+    '<p class="small">找不同 · 经文配对 · 排顺序 · 知识问答 · 寻星路<br>答对加分、积分长成圣诞树；答错扣分并少一颗爱心。</p>'+
+    '<button type="button" class="btn" id="startBtn">跟着北极星出发</button>'+
+    (best?'<p class="small">最高纪录：'+best+' 分</p>':"")+
+    '</div>'+
+    '<svg class="treedecor" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">'+
+    '<polygon points="30,160 110,26 190,160" fill="#2f9b74"/><polygon points="150,160 244,54 338,160" fill="#278761"/>'+
+    '<polygon points="860,160 960,44 1060,160" fill="#278761"/><polygon points="1010,160 1110,26 1210,160" fill="#2f9b74"/>'+
+    '<rect x="104" y="140" width="14" height="16" fill="#7a5238"/><rect x="238" y="140" width="14" height="16" fill="#7a5238"/>'+
+    '<rect x="954" y="140" width="14" height="16" fill="#7a5238"/><rect x="1104" y="140" width="14" height="16" fill="#7a5238"/>'+
+    '</svg></div>';
+}
+function introHTML(){
+  return '<div class="card reading"><p class="eyebrow">出发之前</p><h2>跟着北极星走</h2>'+
+    '<p class="scripture" style="font-size:18px">「'+V.m2_9+'」</p><p class="verse-ref">马太福音 2:9</p>'+
+    '<p>博士们跟着星走到小孩子那里。这一夜，我们也跟着北极星，走过五个小站，认识圣诞故事。</p>'+
+    '<p class="small">每站玩法都不一样。答对加分，你的积分会长成一棵圣诞树；答错会扣分、少一颗爱心，但会告诉你经文答案。五站走完，去终点的大圣诞树打开礼物吧！</p>'+
+    '<button type="button" class="btn" id="goBtn">我准备好了，出发！</button></div>';
+}
+function gameShell(inner,cls){
+  return '<div class="game"><header class="topbar">'+
+    '<div class="brand">北极星圣诞之旅</div><div class="spacer"></div>'+
+    '<div class="tree-meter" id="treeMeter">'+treeSVG(state.score)+'<div class="score-txt"><b>'+state.score+' 分</b><small>积分圣诞树</small></div></div>'+
+    '<div class="hearts" id="hearts"></div>'+
+    '<button type="button" class="music" id="musicBtn">🎵 音乐关</button></header>'+
+    '<div class="star-track"><div class="line"></div>'+SEGMENTS.map((s,i)=>'<i class="dot'+(i<state.segment?" done":"")+'" style="left:'+(8+i*21)+'%"></i>').join("")+
+    '<div class="mover" id="starMover" style="left:8%">'+starSVG()+'</div></div>'+
+    '<div class="track-label" id="trackLabel">跟着北极星走 · 第 1 / 5 站</div>'+
+    '<main class="stage '+cls+'" id="stage">'+inner+
+    '<div class="gamedeco" aria-hidden="true"><svg viewBox="0 0 1200 88" preserveAspectRatio="none">'+
+    '<polygon points="20,88 70,12 120,88" fill="#bfe9ff"/><polygon points="1060,88 1110,12 1160,88" fill="#bfe9ff"/>'+
+    '<rect x="180" y="62" width="26" height="26" fill="#ffe08a" rx="3"/><rect x="216" y="66" width="20" height="22" fill="#ff8a8a" rx="3"/>'+
+    '<rect x="964" y="62" width="26" height="26" fill="#ffe08a" rx="3"/><rect x="1000" y="66" width="20" height="22" fill="#ff8a8a" rx="3"/>'+
+    '<path d="M500 88 q22 -22 44 0 q22 -22 44 0 M620 88 q22 -22 44 0 q22 -22 44 0" fill="#fff" opacity=".7"/>'+
+    '</svg></div></main></div>';
+}
+function gameHeader(){
+  return '<div class="gametitle"><p class="eyebrow">'+seg().title+'</p><h2>'+seg().title.split(" · ")[1]+'</h2><p>'+seg().sub+'</p></div>';
+}
+function renderGame(){
+  state.scene="game";
+  const s=seg().key;
+  let inner,cls=seg().cls;
+  if(s==="diff")inner=diffHTML();
+  else if(s==="match")inner=matchHTML();
+  else if(s==="order")inner=orderHTML();
+  else if(s==="quiz")inner=quizHTML();
+  else inner=trailHTML();
+  app.innerHTML=gameShell(inner,cls);
+  updateHUD();syncMusic();bindGame(s);
+}
+
+/* ---- 1 找不同 ---- */
+function diffHTML(){
+  return gameHeader()+'<div class="body"><div class="diffwrap">'+
+    '<div><div class="diff-label">图 一</div><div class="diffbox">'+diffSVG(true)+'</div></div>'+
+    '<div><div class="diff-label">图 二（点出 3 处不同）</div><div class="diffbox">'+diffSVG(false)+
+      '<div class="hot" data-hs="0" style="left:82.5%;top:18%"></div>'+
+      '<div class="hot" data-hs="1" style="left:21.5%;top:27%"></div>'+
+      '<div class="hot" data-hs="2" style="left:52%;top:68%"></div>'+
+    '</div></div></div>'+
+    '<div class="panel" style="margin-top:10px"><p class="verse-line scripture">「'+V.l1_28+'」</p><p class="verse-ref">路加福音 1:28</p>'+
+    '<p class="small">小提示：看星星、窗户格子、马利亚的披风颜色。</p></div></div>';
+}
+function bindDiff(){
+  document.querySelectorAll("[data-hs]").forEach(n=>n.addEventListener("click",e=>{
+    const i=Number(n.dataset.hs);
+    if(state.found.includes(i))return;
+    if(i===0||i===1||i===2){
+      state.found.push(i);n.classList.add("found");reward(seg().reward,e);
+      toast("找到一处不同！");
+      if(state.found.length===3)later(completeSegment,500);
+    }
+  }));
+}
+
+/* ---- 2 配对 ---- */
+function matchHTML(){
+  const rights=shuffle(MATCH_DATA.map((d,i)=>({...d,i})));
+  state._rights=rights;
+  return gameHeader()+'<div class="body"><div class="matchgrid">'+
+    '<div class="matchcol">'+MATCH_DATA.map((d,i)=>'<button type="button" class="matchbtn" data-left="'+i+'">'+d.left+"</button>").join("")+'</div>'+
+    '<div class="matchcol">'+rights.map(d=>'<button type="button" class="matchbtn" data-right="'+d.id+'">'+d.right+"</button>").join("")+'</div>'+
+    '</div><div class="match-note" id="matchNote">先点左边的人物，再点右边对应的事。</div></div>';
+}
+function bindMatch(){
+  document.querySelectorAll("[data-left]").forEach(b=>b.addEventListener("click",()=>{
+    if(b.classList.contains("done")||state.hearts<=0)return;
+    document.querySelectorAll("[data-left]").forEach(x=>x.classList.remove("sel"));
+    b.classList.add("sel");state.sel=b.dataset.left;
+  }));
+  document.querySelectorAll("[data-right]").forEach(b=>b.addEventListener("click",e=>{
+    if(b.classList.contains("done")||state.sel===null||state.hearts<=0)return;
+    const li=Number(state.sel),rid=b.dataset.right;
+    if(MATCH_DATA[li].id===rid){
+      document.querySelector('[data-left="'+li+'"]').classList.add("done");b.classList.add("done");
+      state.matched.push(rid);state.sel=null;reward(seg().reward,e);
+      const d=MATCH_DATA[li];document.getElementById("matchNote").innerHTML="<strong>配对成功！</strong> "+d.ref+"：「"+d.verse+"」";
+      if(state.matched.length===4)later(completeSegment,600);
+    }else{
+      b.classList.add("bad");later(()=>b.classList.remove("bad"),450);
+      penalize(e,"这两项不配对，再看一次经文吧");
+      document.getElementById("matchNote").textContent="再想想：试试经文提示里的线索。";
+    }
+  }));
+}
+
+/* ---- 3 排序 ---- */
+function orderHTML(){
+  state._order=shuffle(ORDER_DATA.map((d,i)=>({...d,i})));
+  return gameHeader()+'<div class="body"><div class="panel"><p class="scripture" style="font-size:16px">「'+V.l2_10+'」</p><p class="verse-ref">路加福音 2:10</p></div>'+
+    '<div class="orderlist" id="orderList">'+state._order.map(d=>'<button type="button" class="ordercard" data-oi="'+d.i+'">'+d.text+"</button>").join("")+'</div>'+
+    '<button type="button" class="btn ghost" id="hintBtn" style="margin-top:10px">提示：点亮下一步</button>'+
+    '<p class="small" style="margin-top:6px">按经文发生的先后，依次点击四件事。</p></div>';
+}
+function bindOrder(){
+  document.querySelectorAll("[data-oi]").forEach(b=>b.addEventListener("click",e=>{
+    const i=Number(b.dataset.oi);
+    if(i!==state.ordered.length){penalize(e,"顺序不对，看看经文的先后");b.classList.add("shake");later(()=>b.classList.remove("shake"),350);return;}
+    b.classList.add("locked");b.insertAdjacentHTML("afterbegin","<b>"+(i+1)+"</b>");
+    state.ordered.push(i);reward(seg().reward,e);
+    toast(ORDER_DATA[i].ref+"："+ORDER_DATA[i].verse.slice(0,16)+"…");
+    if(state.ordered.length===4)later(completeSegment,550);
+  }));
+  on("hintBtn","click",()=>{
+    const next=state.ordered.length;
+    const b=document.querySelector('[data-oi="'+next+'"]');
+    if(b){b.classList.add("hint");later(()=>b.classList.remove("hint"),1800);toast("线索："+ORDER_DATA[next].ref);}
+  });
+}
+
+/* ---- 4 问答 ---- */
+function quizHTML(){
+  const q=QUIZ_DATA[state.quizIdx];
+  return gameHeader()+'<div class="body"><div class="panel">'+
+    '<div class="versebox"><div class="tag">经文</div><div><p class="scripture" id="qVerse">'+q.verse+'</p><p class="verse-ref">'+q.ref+'</p></div></div>'+
+    '<p class="qtext">'+q.q+'</p>'+
+    '<div class="choices">'+q.choices.map((c,i)=>'<button type="button" class="choice" data-choice="'+i+'"><span class="key">'+("ABCD"[i])+'</span><span>'+c+"</span></button>").join("")+'</div>'+
+    '<div id="qExtra"></div>'+
+    '<p class="small" style="margin-top:8px">第 '+(state.quizIdx+1)+' / '+QUIZ_DATA.length+' 题 · 经文已经写在上面，可以边读边选。</p></div></div>';
+}
+function bindQuiz(){
+  document.querySelectorAll("[data-choice]").forEach(b=>b.addEventListener("click",e=>{
+    if(state._qlock)return;
+    state._qlock=true;
+    const q=QUIZ_DATA[state.quizIdx],i=Number(b.dataset.choice),ok=i===q.answer;
+    document.querySelectorAll("[data-choice]").forEach((x,idx)=>{x.disabled=true;if(idx===q.answer)x.classList.add("correct");else if(idx===i)x.classList.add("wrong");else x.classList.add("dim");});
+    const rows=q.choices.map((c,idx)=>'<p class="explain-row'+(idx===q.answer?" hit":"")+'"><b>'+("ABCD"[idx])+".</b> "+c+" — "+q.notes[idx]+"</p>").join("");
+    document.getElementById("qExtra").innerHTML='<div class="explain"><p class="verse-ref" style="margin:0 0 4px"><strong>你选了：'+("ABCD"[i])+'. '+q.choices[i]+'</strong></p>'+rows+"</div>"+
+      '<button type="button" class="btn" id="qNext" style="margin-top:10px">'+(ok?"下一题":"记住了，继续")+" →</button>";
+    if(ok)reward(seg().reward,e);else penalize(e);
+    on("qNext","click",()=>{
+      state._qlock=false;state.quizIdx+=1;
+      if(state.quizIdx>=QUIZ_DATA.length)completeSegment();
+      else renderGame();
+    });
+  }));
+}
+
+/* ---- 5 寻星 ---- */
+function trailHTML(){
+  return gameHeader()+'<div class="body"><div class="trail">'+
+    '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M18 74 Q30 30 42 36 Q56 44 68 68 Q80 82 88 28" fill="none" stroke="#ffe08a" stroke-width=".5" stroke-dasharray="1.5 1.5" opacity=".8"/></svg>'+
+    TRAIL_DATA.map((d,i)=>'<button type="button" class="starnode'+(i>state.trailIdx?" locked":"")+'" data-ti="'+i+'" style="left:'+d.x+'%;top:'+d.y+'%">'+starSVG()+'<span>'+d.label+"</span></button>").join("")+
+    '</div><div class="panel" id="trailNote" style="margin-top:10px"><p class="small">按经文里的先后顺序，点亮星星：出生 → 逃往埃及 → 返回以色列 → 住在拿撒勒。</p></div></div>';
+}
+function bindTrail(){
+  document.querySelectorAll("[data-ti]").forEach(b=>b.addEventListener("click",e=>{
+    const i=Number(b.dataset.ti);
+    if(i!==state.trailIdx){penalize(e,"顺序不对，再看一次经文线索");return;}
+    b.classList.add("done");b.classList.remove("locked");
+    state.trailIdx+=1;reward(seg().reward,e);
+    const d=TRAIL_DATA[i];
+    document.getElementById("trailNote").innerHTML='<p class="scripture" style="font-size:16px">「'+d.verse+'」</p><p class="verse-ref">'+d.ref+"</p>";
+    if(state.trailIdx===TRAIL_DATA.length)later(completeSegment,600);
+  }));
+}
+
+function bindGame(k){
+  on("musicBtn","click",toggleMusic);
+  if(k==="diff")bindDiff();
+  else if(k==="match")bindMatch();
+  else if(k==="order")bindOrder();
+  else if(k==="quiz")bindQuiz();
+  else bindTrail();
+}
+
+/* ===== 结尾：大圣诞树 + 礼物 ===== */
+function bigTreeSVG(){
+  return '<svg class="big-tree" viewBox="0 0 600 620" aria-label="一棵很大的圣诞树">'+
+    '<circle cx="300" cy="78" r="52" fill="#ffe08a" opacity=".16"/>'+
+    '<g transform="translate(270,18) scale(.6)" color="#ffe08a">'+starSVG()+'</g>'+
+    '<ellipse cx="300" cy="558" rx="230" ry="20" fill="#fff" opacity=".3"/>'+
+    '<rect x="283" y="470" width="34" height="86" fill="#7a5238"/>'+
+    '<polygon points="300,80 205,250 395,250" fill="#2f9b74"/>'+
+    '<polygon points="300,160 175,350 425,350" fill="#278761"/>'+
+    '<polygon points="300,250 140,450 460,450" fill="#1f6b4e"/>'+
+    '<polygon points="300,340 105,520 495,520" fill="#1a5b41"/>'+
+    '<g fill="#ffe08a"><circle cx="250" cy="200" r="8"/><circle cx="356" cy="220" r="8"/><circle cx="300" cy="150" r="7"/><circle cx="216" cy="320" r="8"/><circle cx="330" cy="330" r="8"/><circle cx="396" cy="410" r="9"/><circle cx="180" cy="450" r="9"/><circle cx="300" cy="460" r="9"/></g>'+
+    '<g fill="#ff8a8a"><circle cx="220" cy="290" r="8"/><circle cx="380" cy="290" r="8"/><circle cx="260" cy="400" r="9"/><circle cx="450" cy="470" r="9"/></g>'+
+    '<g fill="#bfe9ff"><circle cx="330" cy="400" r="8"/><circle cx="150" cy="490" r="9"/><circle cx="370" cy="490" r="9"/></g>'+
+    '</svg>';
+}
+function endingHTML(){
+  const isPerfect=state.totalWrong===0;
+  let rank=state.score>=340?"圣诞之星":state.score>=220?"闪耀小星":"成长小星";
+  const boxes=GIFTS.map((g,i)=>'<button type="button" class="giftbox'+(state.opened.includes(i)?" opened":"")+'" data-gift="'+i+'" aria-label="打开礼物 '+g.name+'"><span>'+g.icon+"</span></button>").join("");
+  return '<div class="ending-wrap"><button type="button" class="music" id="musicBtn" style="position:fixed;top:12px;right:12px;z-index:5">🎵 音乐关</button>'+
+    '<p class="eyebrow">五站走完 · 平安夜到了</p><h1>你找到圣诞礼物啦！</h1>'+
+    bigTreeSVG()+
+    '<p style="font-size:19px;color:#ffe7a8;margin-top:4px">点击树下的小礼物盒，看看圣经送给你什么礼物</p>'+
+    '<div class="gift-row">'+boxes+'</div>'+
+    '<div class="ending-copy"><h2>'+rank+'</h2>'+
+    '<p class="scripture keyverse">「'+V.l2_14+'」</p><p class="small">路加福音 2:14</p>'+
+    '<p>本次 <strong>'+state.score+' 分</strong> · 最高纪录 '+Math.max(readBest(),state.score)+' 分 · 答错 '+state.totalWrong+' 题 '+(isPerfect?'· 🌟 全对小天使':"")+'</p>'+
+    '<div class="badge-grid" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center">'+
+      state.badges.map(b=>'<span style="background:#fff2cf;border:1px solid #e0b45a;color:#7a4a12;border-radius:999px;padding:4px 10px;font-size:12px">★ '+b+"</span>").join("")+'</div>'+
+    '<button type="button" class="btn" id="againBtn" style="margin-top:12px">再走一次北极星之路</button>'+
+    '<p class="small" style="margin-top:10px">经文均引自圣经和合本（CUVS）。圣经没有记载耶稣诞生的具体日期；北极星作为故事引导是游戏设计，博士所跟随的「他的星」记载于马太福音 2:2、9-10。</p>'+
+    '</div></div>';
+}
+function renderEnding(){
+  state.scene="ending";halt();app.innerHTML=endingHTML();syncMusic();
+  on("musicBtn","click",toggleMusic);
+  document.querySelectorAll("[data-gift]").forEach(b=>b.addEventListener("click",e=>{
+    const i=Number(b.dataset.gift),g=GIFTS[i];
+    if(!state.opened.includes(i)){
+      state.opened.push(i);b.classList.add("opened");
+      chime();burst(e.clientX,e.clientY,18);
+    }
+    const st=document.querySelector(".ending-wrap");
+    const ov=document.createElement("div");ov.className="overlay";
+    ov.innerHTML='<div class="overlay-card"><p style="font-size:40px">'+g.icon+"</p><h2>"+g.name+"</h2>"+
+      '<p class="scripture" style="font-size:17px">「'+g.text+'」</p><p class="small">'+g.ref+"</p>"+
+      '<p class="small">这是圣经送给你的礼物！</p>'+
+      '<button type="button" class="btn" id="giftClose">收好这份礼物</button></div>';
+    st.appendChild(ov);
+    on("giftClose","click",()=>ov.remove());
+  }));
+  on("againBtn","click",()=>{
+    state.segment=0;state.score=0;state.segStart=0;state.hearts=5;state.totalWrong=0;
+    state.badges=[];state.found=[];state.sel=null;state.matched=[];state.ordered=[];
+    state.hint=false;state.quizIdx=0;state.trailIdx=0;state.opened=[];
+    renderTitle();
+  });
+}
+function renderTitle(){
+  state.scene="title";halt();app.innerHTML=titleHTML();syncMusic();
+  on("musicBtn","click",toggleMusic);
+  on("startBtn","click",()=>{
+    unlock();state.segment=0;state.score=0;state.segStart=0;state.hearts=5;
+    state.totalWrong=0;state.badges=[];state.found=[];state.sel=null;
+    state.matched=[];state.ordered=[];state.quizIdx=0;state.trailIdx=0;state.opened=[];
+    renderIntro();
+  });
+}
+function renderIntro(){
+  state.scene="intro";app.innerHTML='<div class="game"><div class="stage s6">'+introHTML()+"</div></div>";
+  on("goBtn","click",()=>{unlock();renderGame();});
+}
+
+/* ===== 星空与雪花 ===== */
+function makeStars(){
+  const tw=document.getElementById("twinkles");if(!tw)return;
+  tw.innerHTML="";
+  for(let i=0;i<24;i+=1){const s=document.createElement("i");s.className="tw";s.style.left=(Math.random()*100).toFixed(1)+"%";s.style.top=(Math.random()*88).toFixed(1)+"%";s.style.animationDelay=(-Math.random()*3.4).toFixed(2)+"s";tw.appendChild(s);}
+}
+const flakes=Array.from({length:95},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.7+.6,s:Math.random()*28+12,w:Math.random()*.8+.2}));
+function drawSnow(time){
+  const c=document.getElementById("snow"),ctx=c.getContext("2d"),dpr=Math.min(2,window.devicePixelRatio||1),w=innerWidth,h=innerHeight;
+  if(c.width!==Math.floor(w*dpr)||c.height!==Math.floor(h*dpr)){c.width=Math.floor(w*dpr);c.height=Math.floor(h*dpr);}
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);ctx.fillStyle="#fff";
+  const sec=(time||0)/1000;
+  flakes.forEach(f=>{
+    const y=reduceMotion?f.y*h:((f.y+(sec*f.s)/h)%1)*h;
+    const x=f.x*w+(reduceMotion?0:Math.sin(sec*f.w+f.y*8)*14);
+    ctx.globalAlpha=.16+f.r/5;ctx.beginPath();ctx.arc(x,y,f.r,0,Math.PI*2);ctx.fill();
+  });
+  if(!reduceMotion)requestAnimationFrame(drawSnow);
+}
+document.addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&e.target.tagName!=="BUTTON"){
+    const b=document.querySelector("#startBtn,#goBtn,#nextBtn,#qNext,#giftClose,#againBtn,#retryBtn");
+    if(b){e.preventDefault();b.click();}
+  }
+  if(state.scene==="game"&&["1","2","3","4"].includes(e.key)){
+    const b=document.querySelector('[data-choice="'+(+e.key-1)+'"]');if(b)b.click();
+  }
+});
+makeStars();window.addEventListener("resize",makeStars);requestAnimationFrame(drawSnow);renderTitle();
+</script>
+</body>
+</html>
